@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Cartas</title>
+</head>
+<body>
+    <!-- Sección principal -->
+    <section id="body">
+        <h1>Juego de Cartas</h1>
+        <button id="body_btNuevoJugador">Agregar Jugador</button>
+        <hr>
+
+        <h2>Requerimientos originales</h2>
+        <div id="body_lblPuntuaciones"></div>
+        <div>
+            Nombre del ganador: <span id="body_lblGanador"></span>
+        </div>
+        <div>
+            Porcentaje con menos de 10 puntos: <span id="body_lblPorcentaje"></span>
+        </div>
+
+        <hr>
+
+        <h2>Requerimientos adicionales</h2>
+        <div>
+            Cantidad de registros procesados: <span id="body_lblCantidad"></span>
+        </div>
+        <div>
+            El último jugador es: <span id="body_lblUltimo"></span>
+        </div>
+        <div>
+            Nombres con puntuación superior al último: <span id="body_lblSuperioresAlUltimo"></span>
+        </div>
+        <div>
+            Métodos de ARRAYS usados: <span id="body_lblMetodosUsados"></span>
+        </div>
+    </section>
+
+    <!-- Formulario del jugador (oculto por defecto) -->
+    <section id="jugador" hidden>
+        <h4>Datos del Jugador</h4>
+        <div>
+            <input type="text" id="jugador_inNombre" placeholder="Nombre del jugador">
+        </div>
+        <div>
+            <input type="number" id="jugador_inCarta1" placeholder="Carta 1 (1-12)" min="1" max="12">
+        </div>
+        <div>
+            <input type="number" id="jugador_inCarta2" placeholder="Carta 2 (1-12)" min="1" max="12">
+        </div>
+        <div>
+            <input type="number" id="jugador_inCarta3" placeholder="Carta 3 (1-12)" min="1" max="12">
+        </div>
+        <br>
+        <button id="jugador_btAceptar">Aceptar</button>
+        <button id="jugador_btCancelar">Cancelar</button>
+    </section>
+
+    <script type="module">
+        import Cl_vJuego   from "./dist/views/Cl_vJuego.js";
+        import Cl_vJugador from "./dist/views/Cl_vJugador.js";
+        import Cl_cJugador from "./dist/controllers/Cl_cJugador.js";
+        import Cl_cJuego   from "./dist/controllers/Cl_cJuego.js";
+
+        const vistaJuego   = new Cl_vJuego();
+        const vistaJugador = new Cl_vJugador();
+
+        const controladorJugador = new Cl_cJugador(vistaJugador);
+        new Cl_cJuego(vistaJuego, controladorJugador);
+    </script>
+</body>
+</html>
